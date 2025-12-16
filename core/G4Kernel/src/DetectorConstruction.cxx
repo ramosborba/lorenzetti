@@ -25,7 +25,7 @@
 #include "G4RegionStore.hh"
 #include <string>
 #include <sstream>
-
+//pedro gay
 namespace{
 template <typename T> int sign(T val) {
     return (T(0) < val) - (val < T(0));
