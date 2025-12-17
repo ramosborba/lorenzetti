@@ -110,13 +110,16 @@ def main(logging_level: str,
     
     gun.merge(acc)
     calorimeter.merge(acc)
+
     HIT = RootStreamHITMaker("RootStreamHITMaker",
                              OutputLevel=outputLevel,
                              OnlyRoI= not save_all_hits,
                              InputHitsKey=recordable("Hits"),
-                             InputEventKey=recordable("Events"),
-                             InputTruthKey=recordable("Particles"),
-                             InputSeedsKey=recordable("Seeds"),
+                             # --- DOSIMETRY HACK: Disable reading missing info ---
+                             InputEventKey="",       
+                             InputTruthKey="",       
+                             InputSeedsKey="",       
+                             # ----------------------------------------------------
                              )
     acc += HIT
     

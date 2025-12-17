@@ -27,6 +27,7 @@ class PrimaryGeneratorAction : public G4VUserPrimaryGeneratorAction, public MsgS
   private:
 
     PrimaryGenerator *m_generator;
+    G4ParticleGun* m_particleGun;
 
 };
 
